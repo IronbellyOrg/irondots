@@ -1,16 +1,16 @@
 {
-  "export_date": "2026-11-26",
+  "export_date": "2026-12-01",
   "repository": "https://github.com/IronbellyOrg/irondots",
   "notice": "Sanitized source export, not exact installed bytes or runtime certification. Export versions without known native semantic version are repository-only identifiers. No release authorization.",
   "packages": [
     {
       "id": "session-init",
-      "export_version": "1.3.0-public.1",
+      "export_version": "1.4.3-public.1",
       "source_files": [
         {
           "path": "SKILL.md",
-          "source_sha256": "1e4d3b9bacf1ea199dcecdda2fc968ec9ead3df40b46425356f4438664f5d757",
-          "export_sha256": "c90010fdb621c89e801e90f5a06e00944bb29234557389b0fc3519e2f6019dfb",
+          "source_sha256": "e20d6bac66fb975be0fbedea042e9f39757201d8328ed6bee1debcc0cb394e5d",
+          "export_sha256": "da7f9036a9adcf70389ab8eb3d4997f981f57cc485479103310905d4be6a8735",
           "changed": true
         },
         {
@@ -39,9 +39,15 @@
         },
         {
           "path": "assets/session-receipt.md",
-          "source_sha256": "7724132f200acfde2dbe277123d551250524778613ac73c77665b8d08c98899f",
-          "export_sha256": "7724132f200acfde2dbe277123d551250524778613ac73c77665b8d08c98899f",
+          "source_sha256": "211062617643c1174c3d895109788371e686e67e3654aaec4502b32bb4bf8121",
+          "export_sha256": "211062617643c1174c3d895109788371e686e67e3654aaec4502b32bb4bf8121",
           "changed": false
+        },
+        {
+          "path": "references/agenda-cursor.md",
+          "source_sha256": "dd1cbf9defa798d6d10264d7f8de6812fa2c52dbaff0627ab5d22300f7470e45",
+          "export_sha256": "5dd29bc75610c912713e0aed19b873a1f46da0d468ef049e35306cc3f15ea786",
+          "changed": true
         },
         {
           "path": "references/clickup-routing.md",
@@ -63,8 +69,8 @@
         },
         {
           "path": "references/session-continuity.md",
-          "source_sha256": "ed4e663ca41e920671d83c41d76f4e51c689c5c2a5ac43f986aaca35d5bad151",
-          "export_sha256": "9257089015be9f46fecba25ce06be3990d8c6c1d7f511002848d56b3a81db260",
+          "source_sha256": "22f9db3cd6999643706a8939fd083375bae9f9d8b3bb74ef69877952f9121740",
+          "export_sha256": "56b6621342c747b2cf9aef180e733a48bcfb9b1f6ce43053032c821fa11e527f",
           "changed": true
         },
         {
@@ -80,9 +86,27 @@
           "changed": false
         },
         {
+          "path": "references/voice-agenda-handoff.md",
+          "source_sha256": "ac711d6e64d4883cb2edeeafda40f7d04c785b1a2c5fca9e471d999b54138a8d",
+          "export_sha256": "06c793a9c6df77827d12f3e4ce8e1f93d55f43e32c5dc4dabaed17513ea5891b",
+          "changed": true
+        },
+        {
           "path": "references/voice-waiting.md",
-          "source_sha256": "3aca3be4a323e057f117f362d248d78bda90f44f795aa80c9b5959ee66634217",
-          "export_sha256": "3aca3be4a323e057f117f362d248d78bda90f44f795aa80c9b5959ee66634217",
+          "source_sha256": "58764372a977b9c3d21a82a3789b03d0ebf2032292072bfa612b7e47ec2fc537",
+          "export_sha256": "d2498cec83bd02ebe6b35e4eae032b11ef5512ce5a27ebacf2eb602d473a141f",
+          "changed": true
+        },
+        {
+          "path": "scripts/agenda_gate.py",
+          "source_sha256": "0da21d222a4da97c4551cb671d02f60fed49ef22c254661461be2f6e5f098cc0",
+          "export_sha256": "0da21d222a4da97c4551cb671d02f60fed49ef22c254661461be2f6e5f098cc0",
+          "changed": false
+        },
+        {
+          "path": "scripts/agenda_output.py",
+          "source_sha256": "36812b304816304cd31c3e20d718bdda9a2a5ca5419d171f8d5ee5ea10df6b19",
+          "export_sha256": "36812b304816304cd31c3e20d718bdda9a2a5ca5419d171f8d5ee5ea10df6b19",
           "changed": false
         },
         {
@@ -92,10 +116,46 @@
           "changed": false
         },
         {
+          "path": "scripts/voice_agenda_handoff.py",
+          "source_sha256": "9623e6a54cb5305d6ba0167b714e4ee6c02685d22067e349532c6f28f2db4bc5",
+          "export_sha256": "9623e6a54cb5305d6ba0167b714e4ee6c02685d22067e349532c6f28f2db4bc5",
+          "changed": false
+        },
+        {
+          "path": "tests/test_agenda_gate.py",
+          "source_sha256": "106eb24ee3b55ac4211b2daccd62a2630242044f1bb74801c60564924113742c",
+          "export_sha256": "106eb24ee3b55ac4211b2daccd62a2630242044f1bb74801c60564924113742c",
+          "changed": false
+        },
+        {
+          "path": "tests/test_agenda_output.py",
+          "source_sha256": "7b4d60832bd21cc5c61620ed641e33bcecc8670cf91b5bcc1d60e67d4a06d509",
+          "export_sha256": "7b30c53954b725de75b4a506a1960b1f000dc3ee9f5a63654472eee1de573d7e",
+          "changed": true
+        },
+        {
+          "path": "tests/test_combined_voice_agenda.py",
+          "source_sha256": "2b571281d28974351988cc3c073792c0223c3869691fd75b4f65c0e2daf51326",
+          "export_sha256": "4399aa0df27c5a28af6c4f95d968bf7ea6a98d95d8352cd294d29d7a033618d4",
+          "changed": true
+        },
+        {
           "path": "tests/test_ledger_reconcile.py",
           "source_sha256": "f6ef5c95278280a0801afc2b553e2bc0956b9d52598ae7c425a2cdad420e6974",
           "export_sha256": "f6ef5c95278280a0801afc2b553e2bc0956b9d52598ae7c425a2cdad420e6974",
           "changed": false
+        },
+        {
+          "path": "tests/test_verify_before_ask.py",
+          "source_sha256": "6d40b6802c9ed2a2c29692c5d7b00380fb7989ec5e6df150be4fac0156842cb1",
+          "export_sha256": "6fb7e7a2a382dd967a40b7995d44d9fb6da84c8d103e3aee0324ff71d3ab92e0",
+          "changed": true
+        },
+        {
+          "path": "tests/test_voice_agenda_handoff.py",
+          "source_sha256": "e086e6f0eda218ebcae9727210f22257853eaf13cc4de14b070a06172641cbcf",
+          "export_sha256": "6e783d612972d3e44fa42e8cf12a58c94cd6f757308942c6d315ba55d7c17be0",
+          "changed": true
         }
       ],
       "public_only_files": [

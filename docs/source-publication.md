@@ -94,3 +94,9 @@ dispatch writes; outbound status changes require an exact supported route,
 authority, and readback. The export contains no ledger entries, historical
 transactions, receipt data, or real workspace configuration. This update
 does not certify live end-to-end operation.
+
+## 2026-12-01 Session Init agenda handoff
+
+The 1.4.3 source export includes a classified agenda reducer, evidence-before-question
+check and a verified-candidate handoff. Fixture data is synthetic. Local replay tests
+do not intercept live speech or certify cross-session behavior.

@@ -12,7 +12,7 @@ call_relationship: unknown # same | new | unknown; requires evidence
 session_epoch: null # actual provider epoch if available, otherwise unknown
 skill:
   name: session-init
-  declared_version: 1.3.0
+  declared_version: 1.4.1
   resource_identity: null
   observed_revision_or_hash: null
   read_evidence: null
@@ -29,6 +29,7 @@ completed_at: null
 mode: initialize # initialize | refresh | no_op
 selected_resources: [] # identity, observed revision/hash, read evidence, reason
 skipped_resources: [] # resource and reason
+agenda_cursor: null # compact discussion state when an agenda is active; see agenda-cursor.md
 checkpoint: null # minimal relevant identity; no raw private history
 objective: null
 prepared_core_word_count: null
