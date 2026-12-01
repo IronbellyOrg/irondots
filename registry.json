@@ -3,7 +3,7 @@
   "packages": [
     {
       "id": "session-init",
-      "version": "1.3.0-public.1",
+      "version": "1.4.3-public.1",
       "path": "packages/session-init",
       "entrypoint": "SKILL.md",
       "runtimes": [
@@ -19,21 +19,31 @@
       },
       "public_files": {
         "PROVENANCE.md": "723bd99ea38f41a8357c8d7ff52aa1157235032d1f8a73b5176dc809af53c72d",
-        "SKILL.md": "c90010fdb621c89e801e90f5a06e00944bb29234557389b0fc3519e2f6019dfb",
+        "SKILL.md": "da7f9036a9adcf70389ab8eb3d4997f981f57cc485479103310905d4be6a8735",
         "agents/openai.yaml": "1d295bd3e5ce5a517d1d31695ebc16b8a65657ba4e1a40cfad4d125d6c8f08a4",
         "assets/icon.svg": "d80a4c3e0fd2efa7af88433a53b25a92c78a644175c6669dd78fee50fb53acf6",
         "assets/priority-briefing.md": "70ddeb1f614cdfbd1a85e2568b326346ff29c700e86676bf8455bad1a7f0406d",
         "assets/session-primer.md": "01ed021154b068a93877e4620cb24be36609d823d7165a1e0d646e90aaeb1b9a",
-        "assets/session-receipt.md": "7724132f200acfde2dbe277123d551250524778613ac73c77665b8d08c98899f",
+        "assets/session-receipt.md": "211062617643c1174c3d895109788371e686e67e3654aaec4502b32bb4bf8121",
         "references/clickup-routing.md": "4b46b256a7f0cf0a79d999d5ba0885b7852417a485de06664cc824f36fc90ade",
         "references/ledger-reconciliation.md": "c9ce5e192dd77c5a56da7642f463dfe0de74061765889045254dcc8b939cd556",
         "references/priority-briefing.md": "c33b5a38228ed41db397e26ce185f88a613f058be269349e40ddb58c113c15f8",
-        "references/session-continuity.md": "9257089015be9f46fecba25ce06be3990d8c6c1d7f511002848d56b3a81db260",
+        "references/session-continuity.md": "56b6621342c747b2cf9aef180e733a48bcfb9b1f6ce43053032c821fa11e527f",
         "references/skill-routing-ledger.md": "3c625230afe7b6a16993f7004e1b1f9aa90c32fc10c99de99b0653860096c986",
         "references/verification-and-authority.md": "69538b3b838d0c5224817b8efb75458e83362ae1a11911f0a05617560e7a8c31",
-        "references/voice-waiting.md": "3aca3be4a323e057f117f362d248d78bda90f44f795aa80c9b5959ee66634217",
+        "references/voice-waiting.md": "d2498cec83bd02ebe6b35e4eae032b11ef5512ce5a27ebacf2eb602d473a141f",
         "scripts/ledger_reconcile.py": "cf9193079fbf27e4c8e847c6135e6bb9533422120f62084f9dd733de74b62f94",
-        "tests/test_ledger_reconcile.py": "f6ef5c95278280a0801afc2b553e2bc0956b9d52598ae7c425a2cdad420e6974"
+        "tests/test_ledger_reconcile.py": "f6ef5c95278280a0801afc2b553e2bc0956b9d52598ae7c425a2cdad420e6974",
+        "references/agenda-cursor.md": "5dd29bc75610c912713e0aed19b873a1f46da0d468ef049e35306cc3f15ea786",
+        "references/voice-agenda-handoff.md": "06c793a9c6df77827d12f3e4ce8e1f93d55f43e32c5dc4dabaed17513ea5891b",
+        "scripts/agenda_gate.py": "0da21d222a4da97c4551cb671d02f60fed49ef22c254661461be2f6e5f098cc0",
+        "scripts/agenda_output.py": "36812b304816304cd31c3e20d718bdda9a2a5ca5419d171f8d5ee5ea10df6b19",
+        "scripts/voice_agenda_handoff.py": "9623e6a54cb5305d6ba0167b714e4ee6c02685d22067e349532c6f28f2db4bc5",
+        "tests/test_agenda_gate.py": "106eb24ee3b55ac4211b2daccd62a2630242044f1bb74801c60564924113742c",
+        "tests/test_agenda_output.py": "7b30c53954b725de75b4a506a1960b1f000dc3ee9f5a63654472eee1de573d7e",
+        "tests/test_combined_voice_agenda.py": "4399aa0df27c5a28af6c4f95d968bf7ea6a98d95d8352cd294d29d7a033618d4",
+        "tests/test_verify_before_ask.py": "6fb7e7a2a382dd967a40b7995d44d9fb6da84c8d103e3aee0324ff71d3ab92e0",
+        "tests/test_voice_agenda_handoff.py": "6e783d612972d3e44fa42e8cf12a58c94cd6f757308942c6d315ba55d7c17be0"
       },
       "publication_approved": false
     },
