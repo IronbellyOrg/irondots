@@ -1,5 +1,5 @@
 """Build a speech handoff from classified agenda and reducer output. No IO or delivery."""
-from agenda_output import check, render
+from agenda_output import check, render, render_status
 
 AGENDA_MOVES = frozenset({"advance", "present_item", "resume_item"})
 BLOCKED_QUESTIONS = frozenset({
@@ -8,7 +8,59 @@ BLOCKED_QUESTIONS = frozenset({
 })
 
 
-def build(*, call_id, event, plan, items, background=None, answer=""):
+def build(*, call_id, event, plan, items, background=None, answer="",
+          freshness=None, status=None, status_item_id=None, answer_item_ids=()):
+    """Compose reviewed wording, and seal it when the voice checkpoint is supplied."""
+    handoff = _compose(call_id=call_id, event=event, plan=plan, items=items,
+                       background=background if freshness is None else None,
+                       answer=answer)
+    if freshness is None:
+        return handoff
+    if event.get("kind") == "pause" and plan.get("action") == "paused" and event.get("call_id") == call_id:
+        handoff.update(intent="pause", spoken="I’ll pause here.")
+    relevant = set()
+    if handoff["intent"] == "present_next":
+        relevant.add(handoff["next_item_id"])
+        if status is not None:
+            if not status_item_id:
+                raise ValueError("spoken status must identify its source item")
+            relevant.add(status_item_id)
+            handoff["spoken"] = render_status(status) + " " + handoff["spoken"]
+    elif handoff["intent"] == "answer_only":
+        relevant.update(answer_item_ids)
+    stamp = _stamp(freshness, relevant)
+    handoff["seal"] = {
+        "context": stamp if stamp and event.get("intent_rev") == stamp[1] else None,
+        "items": tuple(sorted(relevant)),
+        "spoken": handoff["spoken"],
+        "intent": handoff["intent"],
+        "item_id": handoff["next_item_id"],
+        "action": plan.get("action"),
+    }
+    return handoff
+
+
+def _stamp(snapshot, item_ids):
+    """Read independently tracked revisions, not just the candidate's turn ID."""
+    if not isinstance(snapshot, dict):
+        return None
+    keys = ("call_id", "intent_rev", "agenda_rev", "paused", "safe_to_speak")
+    values = tuple(snapshot.get(key) for key in keys)
+    if (not isinstance(values[0], str) or not values[0]
+            or any(not _valid_revision(v) for v in values[1:3])
+            or any(type(v) is not bool for v in values[-2:])):
+        return None
+    revisions = snapshot.get("item_revs", {})
+    if not isinstance(revisions, dict) or any(not _valid_revision(revisions.get(item_id)) for item_id in item_ids):
+        return None
+    return values + tuple((item_id, revisions[item_id]) for item_id in sorted(item_ids))
+
+
+def _valid_revision(value):
+    return (type(value) is int and value >= 0) or (isinstance(value, str) and bool(value.strip()))
+
+
+def _compose(*, call_id, event, plan, items, background=None, answer=""):
     result = {
         "call_id": call_id, "event_id": event.get("id"), "intent": "hold",
         "spoken": "", "next_item_id": None, "observed_delivery": False,
@@ -44,8 +96,30 @@ def build(*, call_id, event, plan, items, background=None, answer=""):
             "reviewed_next": {"item_id": target, "brief": text}}
 
 
-def check_release(*, plan, handoff, candidate, status=None):
-    """Bind the final candidate to the independently selected and reviewed handoff."""
+def check_release(*, plan, handoff, candidate, status=None, latest=None):
+    """At the last controllable boundary, compare independent state, then exact text.
+
+    A rejected stale candidate has no replacement. Reclassify/rebuild from live
+    inputs instead of replaying any fragment of the old utterance.
+    """
+    if "seal" in handoff:
+        seal = handoff["seal"]
+        stamp = _stamp(latest, seal["items"])
+        if (not stamp or stamp != seal["context"] or stamp[0] != handoff["call_id"]
+                or stamp[4] is not True or (stamp[3] and seal["intent"] == "present_next")
+                or seal["action"] != plan.get("action")
+                or (seal["intent"] == "answer_only" and seal["action"] != "answer_only")
+                or (seal["intent"] == "present_next" and seal["item_id"] != plan.get("item_id"))):
+            return {"release": False, "reason": "stale or unverified voice checkpoint", "replacement": ""}
+        expected = seal["spoken"]
+        if not expected or seal["intent"] not in {"present_next", "answer_only", "pause"}:
+            return {"release": False, "reason": "no agenda speech ready", "replacement": ""}
+        return {"release": candidate == expected,
+                "reason": "exact_match" if candidate == expected else "candidate differs from sealed speech",
+                "replacement": expected}
+    if latest is not None:
+        return {"release": False, "reason": "missing voice checkpoint seal", "replacement": ""}
+
     if handoff["intent"] == "present_next":
         speech = {"next": handoff["reviewed_next"]}
         if status is not None:
@@ -61,7 +135,9 @@ def check_release(*, plan, handoff, candidate, status=None):
 
 
 def exact_candidate(*, plan, handoff, status=None):
-    """Render reviewed segments; never derive them from a free-form candidate."""
+    """Return approved text only; caller still must authorize release with live state."""
+    if "seal" in handoff:
+        return handoff["seal"]["spoken"]
     if handoff["intent"] == "present_next":
         speech = {"next": handoff["reviewed_next"]}
         if status is not None:

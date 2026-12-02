@@ -100,3 +100,9 @@ does not certify live end-to-end operation.
 The 1.4.3 source export includes a classified agenda reducer, evidence-before-question
 check and a verified-candidate handoff. Fixture data is synthetic. Local replay tests
 do not intercept live speech or certify cross-session behavior.
+
+## 2026-12-02 Session Init voice handoff
+
+The 1.4.4 export adds checked wording and pre-submit freshness for the
+user-controlled handoff. The synthetic replay checks do not prove a live
+voice integration, actual playback fidelity, or cancellation of queued audio.

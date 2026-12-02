@@ -39,6 +39,7 @@ def decide(state, event):
         target = next((row["id"] for row in rows
                        if row.get("ready") is True and row["id"] not in discussed and row["id"] not in skipped), None)
         state["current"] = target
+        state.pop("submission_id", None)
         state["delivery"] = "selected" if target else None
         state["continuation_due"] = target is not None
         return {"action":"advance","item_id":target} if target else {"action":"no_ready_item"}
@@ -113,9 +114,22 @@ def decide(state, event):
             if current not in skipped:
                 skipped.append(current)
         return state, next_item()
+    if kind == "submitted":
+        sid = event.get("submission_id")
+        if (not current or event.get("item_id") != current or state.get("paused")
+                or not isinstance(sid, str) or not sid or state.get("delivery") == "delivered"):
+            return state, {"action":"hold_unverified_delivery"}
+        state["guarded_delivery"] = True
+        state["submission_id"] = sid
+        state["delivery"] = "submitted"
+        state["continuation_due"] = True
+        return state, {"action":"preserve_current","item_id":current}
     if kind in ("delivered","interrupted"):
         if current is None or event.get("item_id") != current:
             return state, {"action":"preserve_current","item_id":current}
+        if (state.get("guarded_delivery") or "submission_id" in event) and (
+                not state.get("submission_id") or state["submission_id"] != event.get("submission_id")):
+            return state, {"action":"hold_unverified_delivery"}
         if kind == "delivered":
             if event.get("observed") is not True:
                 return state, {"action":"hold_unverified_delivery"}
@@ -160,6 +174,7 @@ def decide(state, event):
         if target in skipped:
             skipped.remove(target)
         state["current"] = target
+        state.pop("submission_id", None)
         state["delivery"] = "selected" if target else None
         state["continuation_due"] = target is not None
         return state, {"action":"resume_item","item_id":target}
