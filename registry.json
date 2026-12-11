@@ -315,6 +315,33 @@
         "tests/test_synthetic_workflow.py": "80b849ff0817bc7991a0026cab24bf13491cb9b138fb316a530e840b030ae79f"
       },
       "publication_approved": false
+    },
+    {
+      "id": "draft-negotiation-email",
+      "version": "0.1.0-public.1",
+      "path": "packages/draft-negotiation-email",
+      "entrypoint": "SKILL.md",
+      "runtimes": [
+        "dot"
+      ],
+      "dependencies": [],
+      "provenance": {
+        "source": "https://github.com/IronbellyOrg/irondots",
+        "license": "No open-source license grant asserted; release rights review pending",
+        "license_file": "PROVENANCE.md"
+      },
+      "public_files": {
+        "PROVENANCE.md": "7efd87b7cc12826af9935afac2af6d9923501178804226213ffbc2c4e63c692b",
+        "SKILL.md": "902defe8915dd05caa1f3fe84ef86e929f35c8a74885e2c5d110180bcdca14d5",
+        "references/counterpart.md": "08f196db5bd27345a9351c4783cf9fb6864279072b52f75dc851ab5916c654e2",
+        "references/email.md": "e28fa05f70e2d9050c0eca9edd3a83b4dfd2545d14cf48de8c6466aed9920711",
+        "references/eval.md": "c6db5cd23d328488a020efad43f383d78f302a7dbe4737c5f40ba479fd4b7938",
+        "references/evidence.md": "c0b904862adf03d39a6a211d5dae27893fc81102d634cbd5fc7530839597f9cc",
+        "references/licensing-representation.md": "751dfb5d6d5c981aa335fcf7d204df51145b9c6abeee4df8a09bc069b3432750",
+        "references/prep.md": "d6b2a8acb40ef1ecc9c533eee55712fc9d2a9d4985fd7f688effc263f26407fd",
+        "references/terms-renewals.md": "9fa5edc7887ca8a09d6d5ffbebdfe00f8fc8b96b7044e10d2134519ad2f2d328"
+      },
+      "publication_approved": false
     }
   ]
 }
